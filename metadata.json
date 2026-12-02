@@ -1,0 +1,6 @@
+{
+  "name": "온기 공방",
+  "description": "따뜻하고 아늑한 우드 & 베이지 감성의 소규모 원데이 공방 홍보 및 체험비 계산 웹앱",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
