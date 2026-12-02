@@ -132,7 +132,7 @@ export default function App() {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="text-lg font-bold tracking-tight text-[#f20909] whitespace-nowrap shrink-0"
+            className="text-lg font-bold tracking-tight text-[#09f2b1] whitespace-nowrap shrink-0"
           >
             {CONFIG.workshopName}
           </a>
