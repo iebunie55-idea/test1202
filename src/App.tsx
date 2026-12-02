@@ -75,6 +75,24 @@ export default function App() {
   const quoteText = `[${CONFIG.workshopName} 체험 문의] 클래스: ${selectedClass.name} / 인원: ${peopleCount}명 / 예상 금액: ${formattedTotalPrice}원 (예시)`;
 
   useEffect(() => {
+    const currentUrl = window.location.origin + window.location.pathname;
+
+    let ogUrlMeta = document.querySelector('meta[property="og:url"]');
+    if (!ogUrlMeta) {
+      ogUrlMeta = document.createElement('meta');
+      ogUrlMeta.setAttribute('property', 'og:url');
+      document.head.appendChild(ogUrlMeta);
+    }
+    ogUrlMeta.setAttribute('content', currentUrl);
+
+    let canonicalLink = document.querySelector('link[rel="canonical"]');
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link');
+      canonicalLink.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.setAttribute('href', currentUrl);
+
     return () => {
       if (toastTimerRef.current !== null) {
         window.clearTimeout(toastTimerRef.current);

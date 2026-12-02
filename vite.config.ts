@@ -9,6 +9,30 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'resolve-og-urls',
+        transformIndexHtml(html) {
+          const rawOrigin =
+            process.env.VERCEL_PROJECT_PRODUCTION_URL
+              ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+              : process.env.VERCEL_URL
+                ? `https://${process.env.VERCEL_URL}`
+                : process.env.APP_URL && process.env.APP_URL !== 'MY_APP_URL'
+                  ? process.env.APP_URL.replace(/\/+$/, '')
+                  : '';
+
+          if (!rawOrigin) {
+            return html;
+          }
+
+          return html
+            .replaceAll('content="/og-image.jpg"', `content="${rawOrigin}/og-image.jpg"`)
+            .replace(
+              '</head>',
+              `  <meta property="og:url" content="${rawOrigin}/" />\n    <link rel="canonical" href="${rawOrigin}/" />\n  </head>`
+            );
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
